@@ -2516,7 +2516,9 @@ function essayTimerStop(){clearInterval(etInt)}
 applyTheme(); wrapTables(); buildPagers();
 refreshStudied(); renderHome(); tick(); setInterval(tick,30000);
 q1Render(); fcLoad(); recallRender();
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 show(location.hash.slice(1)||'home');
+window.addEventListener('load',()=>setTimeout(()=>window.scrollTo({top:0,behavior:'instant'}),0));
 /* installable app when served over http(s) */
 if(/^https?:/.test(location.protocol)){
   const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
