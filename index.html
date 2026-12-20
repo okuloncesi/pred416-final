@@ -1,194 +1,327 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PRED 416 — Final Hazırlık (21 Aralık, 18:00)</title>
+<meta name="theme-color" content="#0e1113" id="metaTheme">
+<meta name="color-scheme" content="dark light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PRED 416">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1113'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' text-anchor='middle' fill='%235ec2b7'%3E416%3C/text%3E%3C/svg%3E">
+<script>try{if(JSON.parse(localStorage.getItem('pred416f_theme'))==='light'){document.documentElement.className='light'}}catch(e){}</script>
 <style>
 :root{
-  --bg:#f6f4ef; --paper:#ffffff; --ink:#1f2328; --muted:#5d6670; --line:#e3ded3;
-  --accent:#1d5c63; --accent-2:#c2703d; --accent-soft:#e6f0ef; --warm-soft:#f8ece2;
+  --bg:#0e1113; --paper:#161a1e; --paper-2:#1c2126; --ink:#ebe7df; --muted:#98a2ab; --line:#262c32; --line-2:#323940;
+  --accent:#5ec2b7; --on-accent:#06201d; --accent-2:#f0a565; --accent-soft:rgba(94,194,183,.11); --warm-soft:rgba(240,165,101,.11);
+  --ok:#62cf91; --ok-soft:rgba(98,207,145,.13); --bad:#f08a8a; --bad-soft:rgba(240,138,138,.13); --gold:#e2c15c; --gold-soft:rgba(226,193,92,.12);
+  --shadow:0 1px 0 rgba(255,255,255,.02) inset,0 6px 24px rgba(0,0,0,.25);
+  --glass:rgba(14,17,19,.82);
+  --sans:system-ui,-apple-system,"Segoe UI","Inter",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Source Serif 4","Iowan Old Style","Charter","Georgia",serif;
+  --side:288px; --tab:64px; --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+html.light{
+  --bg:#f5f3ee; --paper:#ffffff; --paper-2:#f9f7f3; --ink:#1d2125; --muted:#5d6670; --line:#e4dfd5; --line-2:#d6d0c4;
+  --accent:#1d6b70; --on-accent:#ffffff; --accent-2:#c2703d; --accent-soft:#e5f0ef; --warm-soft:#f8ece2;
   --ok:#2f7d4f; --ok-soft:#e5f3ea; --bad:#a63d3d; --bad-soft:#f7e6e6; --gold:#9a7a1c; --gold-soft:#f6efd8;
-  --code:#f1eee7; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04);
-  --sans: "Inter","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
-  --serif: "Source Serif 4","Georgia","Times New Roman",serif;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.05); --glass:rgba(245,243,238,.86);
+  color-scheme:light;
 }
-body.dark{
-  --bg:#15181b; --paper:#1d2125; --ink:#e7e3da; --muted:#9aa3ab; --line:#30363c;
-  --accent:#6fb7bd; --accent-2:#e0965f; --accent-soft:#1f3133; --warm-soft:#33271e;
-  --ok:#6cc08e; --ok-soft:#1e3127; --bad:#e08585; --bad-soft:#3a2323; --gold:#d9b85a; --gold-soft:#332c18;
-  --code:#262b30; --shadow:none;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--accent)}
-/* layout */
-#side{position:fixed;inset:0 auto 0 0;width:272px;background:var(--paper);border-right:1px solid var(--line);overflow-y:auto;padding:18px 14px 40px;z-index:20}
-#main{margin-left:272px;padding:28px 40px 120px}
-.wrap{max-width:900px;margin:0 auto}
-#side h1{font:700 17px/1.25 var(--sans);margin:2px 6px 2px;letter-spacing:-.01em}
-#side .sub{font-size:12.5px;color:var(--muted);margin:0 6px 12px}
-#countdown{margin:0 6px 14px;padding:8px 10px;border-radius:8px;background:var(--accent-soft);font-size:13px;font-weight:600;color:var(--accent)}
-#search{width:calc(100% - 12px);margin:0 6px 12px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
-.navgroup{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 8px 4px;font-weight:700}
-#side nav a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:14.2px}
-#side nav a:hover{background:var(--bg)}
-#side nav a.active{background:var(--accent);color:#fff}
-#side nav a .done{margin-left:auto;font-size:12px;opacity:.0}
-#side nav a.studied .done{opacity:1}
-.sidebtns{display:flex;gap:6px;margin:16px 6px 0;flex-wrap:wrap}
-button,.btn{font:600 13.5px var(--sans);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--sans);-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+a{color:var(--accent);text-underline-offset:2px}
+::selection{background:var(--accent);color:var(--on-accent)}
+
+/* ---------- app shell ---------- */
+#appbar{display:none}
+#tabbar{display:none}
+#scrim{display:none}
+#side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--paper);border-right:1px solid var(--line);overflow-y:auto;padding:20px 14px 40px;z-index:40;scrollbar-width:thin}
+#side .grab{display:none}
+#main{margin-left:var(--side);padding:34px 44px 120px}
+.wrap{max-width:880px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;margin:0 6px 14px}
+.brand .logo{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:800 13px var(--sans);letter-spacing:-.02em;flex:none}
+.brand h1{font:700 16px/1.2 var(--sans);margin:0;letter-spacing:-.01em}
+.brand .sub{font-size:12px;color:var(--muted)}
+#countdown{margin:0 6px 12px;padding:9px 12px;border-radius:10px;background:var(--accent-soft);font-size:13px;font-weight:650;color:var(--accent)}
+.searchbox{position:relative;margin:0 6px 8px}
+#search{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;outline:none}
+#search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.searchbox::before{content:"";position:absolute;left:12px;top:50%;width:13px;height:13px;margin-top:-8px;border:2px solid var(--muted);border-radius:50%}
+.searchbox::after{content:"";position:absolute;left:24px;top:50%;width:6px;height:2px;margin-top:5px;background:var(--muted);transform:rotate(45deg)}
+#searchInfo{margin:0 8px 4px;font-size:12.5px;color:var(--muted);min-height:0}
+.navgroup{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:18px 10px 6px;font-weight:750}
+#nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.3}
+#nav a:hover{background:var(--paper-2)}
+#nav a.active{background:var(--accent);color:var(--on-accent);font-weight:650}
+#nav a .ic{width:22px;text-align:center;flex:none}
+#nav a .done{margin-left:auto;font-size:11px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line-2);color:transparent;flex:none}
+#nav a.studied .done{background:var(--ok);border-color:var(--ok);color:#06180d}
+#nav a.active .done{border-color:currentColor}
+.sidebtns{display:flex;gap:8px;margin:18px 6px 0;flex-wrap:wrap}
+.sidebtns button{flex:1}
+
+/* ---------- controls ---------- */
+button,.btn{font:600 14px var(--sans);border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink);padding:9px 14px;border-radius:10px;cursor:pointer;min-height:40px;transition:background .15s,border-color .15s,transform .08s;touch-action:manipulation}
 button:hover{border-color:var(--accent)}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-button.good{background:var(--ok);border-color:var(--ok);color:#fff}
-button.badb{background:var(--bad);border-color:var(--bad);color:#fff}
-#menuBtn{display:none;position:fixed;top:10px;left:10px;z-index:30}
-/* sections */
-section.page{display:none}
+button:active{transform:scale(.97)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button.good{background:var(--ok);border-color:var(--ok);color:#06180d}
+button.badb{background:var(--bad);border-color:var(--bad);color:#2a0909}
+html.light button.good,html.light button.badb{color:#fff}
+select,input[type=search]{font:inherit}
+select{padding:8px 10px;border-radius:10px;background:var(--paper-2);color:var(--ink);border:1px solid var(--line-2);min-height:40px}
+
+/* ---------- sections & type ---------- */
+section.page{display:none;animation:fade .22s ease}
 section.page.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 body.printall section.page{display:block;page-break-after:always}
-h2.pt{font:700 30px/1.15 var(--serif);margin:0 0 6px;letter-spacing:-.01em}
-.lede{color:var(--muted);font-size:17px;margin:0 0 22px}
-h3{font:700 21px/1.3 var(--serif);margin:34px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
-h3:first-of-type{border-top:none}
-h4{font:700 16px/1.35 var(--sans);margin:20px 0 6px;color:var(--accent)}
+h2.pt{font:750 32px/1.15 var(--sans);margin:6px 0 8px;letter-spacing:-.025em}
+.lede{color:var(--muted);font-size:17px;margin:0 0 24px}
+h3{font:700 21px/1.3 var(--sans);letter-spacing:-.012em;margin:40px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+h3:first-of-type{border-top:none;padding-top:0}
+h4{font:700 16px/1.35 var(--sans);margin:22px 0 8px;color:var(--accent)}
 p{margin:8px 0}
-ul,ol{margin:6px 0 10px;padding-left:22px}
-li{margin:3px 0}
+ul,ol{margin:6px 0 12px;padding-left:22px}
+li{margin:4px 0}
+li::marker{color:var(--muted)}
 b,strong{font-weight:650}
 .src{font-size:12.5px;color:var(--muted);font-style:italic}
-.tag{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;padding:4px 7px;border-radius:5px;background:var(--accent-soft);color:var(--accent);vertical-align:middle}
+.tag{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);vertical-align:middle}
 .tag.w{background:var(--warm-soft);color:var(--accent-2)}
 .tag.g{background:var(--gold-soft);color:var(--gold)}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;box-shadow:var(--shadow)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:var(--shadow)}
 .grid{display:grid;gap:12px;margin:12px 0}
 .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
 .grid .card{margin:0}
 .card h5{margin:0 0 6px;font:700 14.5px/1.3 var(--sans);color:var(--accent)}
-.card p,.card ul{font-size:14.6px}
-.num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font:700 12.5px var(--sans);margin-right:6px;flex:none}
-.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.2px}
-.callout.exam{border-color:var(--accent-2);background:var(--warm-soft)}
-.callout.exam::before{content:"SINAV İÇİN";display:block;font:800 11px var(--sans);letter-spacing:.08em;color:var(--accent-2);margin-bottom:3px}
-.callout.tr::before{content:"TÜRKÇE NOT";display:block;font:800 11px var(--sans);letter-spacing:.08em;color:var(--accent);margin-bottom:3px}
-.callout.warn{border-color:var(--bad);background:var(--bad-soft)}
-.callout.warn::before{content:"DİKKAT";display:block;font:800 11px var(--sans);letter-spacing:.08em;color:var(--bad);margin-bottom:3px}
-.callout.gold{border-color:var(--gold);background:var(--gold-soft)}
-.quote{font:italic 19px/1.45 var(--serif);border-left:3px solid var(--accent-2);padding:4px 16px;margin:16px 0}
-table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.4px;background:var(--paper)}
-th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
-th{background:var(--accent-soft);font-weight:700}
+.card p,.card ul{font-size:14.8px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 12.5px var(--sans);margin-right:6px;flex:none}
+.callout{border:1px solid transparent;border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:4px 14px 14px 4px;margin:16px 0;font-size:15.2px}
+.callout.exam{border-left-color:var(--accent-2);background:var(--warm-soft)}
+.callout.exam::before{content:"SINAV İÇİN";display:block;font:800 11px var(--sans);letter-spacing:.09em;color:var(--accent-2);margin-bottom:4px}
+.callout.tr::before{content:"TÜRKÇE NOT";display:block;font:800 11px var(--sans);letter-spacing:.09em;color:var(--accent);margin-bottom:4px}
+.callout.warn{border-left-color:var(--bad);background:var(--bad-soft)}
+.callout.warn::before{content:"DİKKAT";display:block;font:800 11px var(--sans);letter-spacing:.09em;color:var(--bad);margin-bottom:4px}
+.callout.gold{border-left-color:var(--gold);background:var(--gold-soft)}
+.quote{font:italic 19px/1.5 var(--serif);border-left:3px solid var(--accent-2);padding:4px 16px;margin:18px 0}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;margin:0;font-size:14.4px}
+th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+td+td,th+th{border-left:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+th{background:var(--paper-2);font-weight:700;font-size:13px;letter-spacing:.01em;color:var(--muted)}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-details{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:10px 0;box-shadow:var(--shadow)}
-details>summary{cursor:pointer;padding:11px 15px;font-weight:650;list-style:none}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:12px 0;box-shadow:var(--shadow);overflow:hidden}
+details>summary{cursor:pointer;padding:13px 16px;font-weight:650;list-style:none;display:flex;align-items:center;gap:8px}
 details>summary::-webkit-details-marker{display:none}
-details>summary::before{content:"▸ ";color:var(--accent)}
-details[open]>summary::before{content:"▾ "}
-details>.inner{padding:2px 18px 14px;border-top:1px solid var(--line)}
-.answer{font-family:var(--serif);font-size:16.6px;line-height:1.7}
-.answer p{margin:10px 0}
-.answer .lbl{font-family:var(--sans);font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--accent-2);text-transform:uppercase}
+details>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:2px}
+details[open]>summary::before{transform:rotate(45deg)}
+details>.inner{padding:4px 18px 16px;border-top:1px solid var(--line)}
+.answer{font-family:var(--serif);font-size:17px;line-height:1.72}
+.answer p{margin:12px 0}
+.answer .lbl{font-family:var(--sans);font-size:11.5px;font-weight:800;letter-spacing:.07em;color:var(--accent-2);text-transform:uppercase}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
-.flow span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600}
+.flow span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:14px;font-weight:600}
 .flow i{font-style:normal;color:var(--accent-2);font-weight:800}
 .mnemo{font:800 15px var(--sans);letter-spacing:.04em;color:var(--accent-2)}
-.studybar{display:flex;justify-content:space-between;align-items:center;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);gap:10px;flex-wrap:wrap}
-mark{background:#ffe58a;color:#000;border-radius:2px}
+.studybar{display:flex;justify-content:space-between;align-items:center;margin-top:44px;padding-top:18px;border-top:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pager a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);text-decoration:none;color:var(--ink);min-height:62px}
+.pager a small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.pager a span{font-weight:650;font-size:14.5px}
+.pager a.next{text-align:right;grid-column:2}
+.pager a:hover{border-color:var(--accent)}
+mark{background:#ffd75e;color:#000;border-radius:3px;padding:0 1px}
 /* diagram */
 .dsa{display:grid;gap:8px;margin:14px 0}
-.dsa .lvl{border:2px solid var(--accent);border-radius:10px;padding:10px 12px;background:var(--paper)}
-.dsa .lvl .t{font-weight:800;color:var(--accent);font-size:14px;margin-bottom:4px}
+.dsa .lvl{border:1.5px solid var(--accent);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.dsa .lvl .t{font-weight:800;color:var(--accent);font-size:14px;margin-bottom:6px}
 .dsa .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.dsa .box{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13.4px;background:var(--bg)}
+.dsa .box{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.6px;background:var(--paper-2)}
 .dsa .arrow{text-align:center;color:var(--accent-2);font-weight:800;font-size:13px}
 /* Q1 drill */
-.stmt{font:500 18px/1.5 var(--serif);margin:6px 0 12px}
-.pick{display:flex;gap:8px;margin:8px 0}
-.verdict{display:none;margin-top:10px}
-.verdict.show{display:block}
-.claim{border-left:3px solid var(--line);padding:4px 12px;margin:8px 0}
+.stmt{font:500 18.5px/1.55 var(--serif);margin:8px 0 14px}
+.pick{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap;align-items:center}
+.verdict{display:none;margin-top:12px}
+.verdict.show{display:block;animation:fade .2s ease}
+.claim{border-left:3px solid var(--line);padding:6px 14px;margin:10px 0;background:var(--paper-2);border-radius:0 10px 10px 0}
 .claim.a{border-color:var(--ok)} .claim.d{border-color:var(--bad)} .claim.p{border-color:var(--gold)}
-.pos{font:800 12px var(--sans);letter-spacing:.05em;padding:3px 7px;border-radius:5px;margin-right:6px}
+.pos{display:inline-block;font:800 11.5px var(--sans);letter-spacing:.06em;padding:4px 8px;border-radius:6px;margin:2px 6px 4px 0}
 .pos.a{background:var(--ok-soft);color:var(--ok)} .pos.d{background:var(--bad-soft);color:var(--bad)} .pos.p{background:var(--gold-soft);color:var(--gold)}
-.result{font-weight:700;margin-left:6px}
-textarea{width:100%;min-height:110px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px/1.5 var(--serif)}
+.result{font-weight:700;margin-left:4px}
+textarea{width:100%;min-height:110px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.5 var(--serif);outline:none;resize:vertical}
+textarea:focus{border-color:var(--accent)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#cards .toolbar{flex-wrap:nowrap;width:100%}
+#cards .fcmeta{flex-direction:column;align-items:stretch}
 /* flashcards */
-.fc{min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;font:500 20px/1.45 var(--serif);cursor:pointer;padding:26px}
-.fc .back{display:none;font-size:16.5px;text-align:left;font-family:var(--sans)}
+.fc{min-height:260px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 21px/1.45 var(--sans);cursor:pointer;padding:28px;user-select:none;position:relative;transition:transform .18s ease}
+.fc::after{content:"dokun → çevir";position:absolute;bottom:10px;left:0;right:0;font:600 11px var(--sans);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.fc.flip::after{content:"cevap"}
+.fc .back{display:none;font:400 16.5px/1.6 var(--sans);text-align:left}
+.fc.flip{border-color:var(--accent)}
 .fc.flip .front{display:none} .fc.flip .back{display:block}
 .fcmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.check{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-bottom:1px dashed var(--line)}
-.check input{margin-top:5px;transform:scale(1.15)}
+.fcbtns{display:grid;grid-template-columns:1fr 1.3fr 1.3fr 1fr;gap:8px;margin:12px 0}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line)}
+.check input{margin-top:4px;width:20px;height:20px;accent-color:var(--accent);flex:none}
 .timer{font:800 34px var(--sans);font-variant-numeric:tabular-nums;color:var(--accent)}
 .hide{display:none!important}
-@media (max-width:980px){
-  #side{transform:translateX(-100%);transition:.2s} body.navopen #side{transform:none}
-  #main{margin-left:0;padding:56px 16px 100px} #menuBtn{display:block}
+/* home */
+.hero{padding:22px;border-radius:20px;background:linear-gradient(135deg,var(--accent-soft),var(--warm-soft));border:1px solid var(--line);margin:4px 0 16px}
+.hero .big{font:800 44px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hero .big small{font-size:18px;font-weight:700;color:var(--muted);letter-spacing:0;margin:0 8px 0 3px}
+.hero .meta{color:var(--muted);font-weight:600;margin-top:8px;font-size:14.5px}
+.progress{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.tile{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:96px;position:relative;transition:border-color .15s,transform .1s}
+.tile:active{transform:scale(.98)}
+.tile:hover{border-color:var(--accent)}
+.tile .ic{font-size:22px;line-height:1}
+.tile .tt{font-weight:650;font-size:14.3px;line-height:1.3}
+.tile.studied::after{content:"✓";position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#06180d;display:grid;place-items:center;font-size:11px;font-weight:800}
+.tilegroup{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:22px 2px 0;font-weight:750}
+.continue{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:16px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;margin:10px 0}
+.continue small{display:block;font-weight:600;opacity:.8;font-size:12px}
+
+/* ---------- mobile app layout ---------- */
+@media (max-width:900px){
+  body{font-size:16px}
+  #appbar{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:8px;padding:calc(8px + var(--sat)) 12px 8px;background:var(--glass);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+  #appbar .ab-title{flex:1;min-width:0}
+  #appbar .ab-title small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  #appbar .ab-title span{display:block;font-weight:700;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+  #appbar .chip{font:700 12px var(--sans);color:var(--accent);background:var(--accent-soft);padding:6px 9px;border-radius:99px;white-space:nowrap}
+  .iconbtn{width:40px;height:40px;min-height:40px;padding:0;border-radius:12px;display:grid;place-items:center;font-size:17px;background:transparent;border-color:transparent}
+  #tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;height:calc(var(--tab) + var(--sab));padding-bottom:var(--sab);background:var(--glass);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid var(--line)}
+  #tabbar button{all:unset;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:650 11px var(--sans);color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #tabbar button .ti{font-size:20px;line-height:1;filter:grayscale(1) opacity(.75);transition:filter .15s,transform .15s}
+  #tabbar button.on{color:var(--accent)}
+  #tabbar button.on .ti{filter:none;transform:translateY(-1px)}
+  #side{inset:auto 0 0 0;width:auto;max-height:86vh;max-height:86dvh;border-right:none;border-top:1px solid var(--line);border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:6px 14px calc(24px + var(--sab));box-shadow:0 -10px 40px rgba(0,0,0,.35);z-index:50}
+  #side .grab{display:block;width:40px;height:5px;border-radius:9px;background:var(--line-2);margin:6px auto 12px}
+  body.navopen #side{transform:none}
+  #scrim{display:block;position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+  body.navopen #scrim{opacity:1;pointer-events:auto}
+  body.navopen{overflow:hidden}
+  #side .brand{display:none}
+  #nav a{padding:11px 12px;font-size:15.5px}
+  #main{margin-left:0;padding:16px 16px calc(var(--tab) + var(--sab) + 40px)}
+  h2.pt{font-size:26px}
+  .lede{font-size:15.5px;margin-bottom:18px}
+  h3{font-size:19px;margin-top:32px}
+  .card{padding:14px 15px;border-radius:14px}
   .g3,.g4{grid-template-columns:repeat(2,1fr)} .dsa .row{grid-template-columns:1fr}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .tablewrap table.wide{min-width:620px}
+  table{font-size:14px}
+  .answer{font-size:16.5px}
+  .stmt{font-size:17.5px}
+  .pick button{flex:1}
+  .fc{min-height:34vh;min-height:34dvh}
+  #cards .lede{display:none}
+  .toolbar select{flex:1;min-width:0}
+  .hero .big{font-size:38px}
+  [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
 }
-@media (max-width:620px){ .g2,.g3,.g4{grid-template-columns:1fr} }
-@media print{ #side,#menuBtn,.studybar,.noprint{display:none!important} #main{margin:0;padding:0} section.page{display:block!important} details{break-inside:avoid} details>.inner{display:block} }
+@media (max-width:620px){ .g2,.g3,.g4{grid-template-columns:1fr} .fcbtns{grid-template-columns:1fr 1fr} .fcbtns .nav{display:none} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{ #side,#appbar,#tabbar,#scrim,.studybar,.pager,.noprint{display:none!important} #main{margin:0;padding:0} section.page{display:block!important} details{break-inside:avoid} details>.inner{display:block} .tablewrap{overflow:visible} }
 </style>
 </head>
 <body>
-<button id="menuBtn" onclick="document.body.classList.toggle('navopen')">☰ Menü</button>
+<header id="appbar">
+  <button class="iconbtn" onclick="openSheet()" aria-label="Menü">☰</button>
+  <div class="ab-title"><small id="abKicker">PRED 416 · Final</small><span id="abTitle">Ana sayfa</span></div>
+  <span class="chip" id="abCount">—</span>
+  <button class="iconbtn" onclick="openSheet(true)" aria-label="Ara">🔍</button>
+  <button class="iconbtn" onclick="toggleDark()" aria-label="Tema" id="abTheme">☀️</button>
+</header>
+<div id="scrim" onclick="closeSheet()"></div>
 <aside id="side">
-  <h1>PRED 416 — Final</h1>
-  <div class="sub">Family Engagement in ECE · Ersoy Erdemir</div>
+  <div class="grab" onclick="closeSheet()"></div>
+  <div class="brand"><div class="logo">416</div><div><h1>PRED 416 — Final</h1><div class="sub">Family Engagement in ECE</div></div></div>
   <div id="countdown">Sınav: 21 Ara 2026, 18:00 · EF 106</div>
-  <input id="search" type="search" placeholder="Ara (ör. Guralnick, stigma)…">
+  <div class="searchbox"><input id="search" type="search" placeholder="Ara: Guralnick, stigma, TEÇEP…" autocomplete="off" enterkeyhint="search"></div>
+  <div id="searchInfo"></div>
   <nav id="nav">
+    <a href="#home"><span class="ic">🏠</span>Ana sayfa<span class="done">✓</span></a>
     <div class="navgroup">Başla</div>
-    <a href="#start">🎯 Sınav formatı & plan<span class="done">✓</span></a>
-    <a href="#strategy">🧭 Cevap şablonları<span class="done">✓</span></a>
-    <div class="navgroup">Final konuları (ana)</div>
-    <a href="#unit4a">1 · Neden aile? Guralnick<span class="done">✓</span></a>
-    <a href="#unit4b">2 · Reynolds 8 ilke & CPC<span class="done">✓</span></a>
-    <a href="#unit4c">3 · İki-kuşak (2Gen) & Powell<span class="done">✓</span></a>
-    <a href="#fathers">4 · Baba katılımı (Unit IV)<span class="done">✓</span></a>
-    <a href="#acep">5 · AÇEP & TEÇEP (Türkiye)<span class="done">✓</span></a>
-    <a href="#policy">6 · Aile Politikası (Unit V)<span class="done">✓</span></a>
-    <div class="navgroup">Vize öncesi (temel)</div>
-    <a href="#pre1">7 · Aile, teoriler, parenting<span class="done">✓</span></a>
-    <a href="#pre2">8 · Partnership, 7 ingredients, FE türleri<span class="done">✓</span></a>
-    <a href="#threads">🧵 Bağlantı haritası<span class="done">✓</span></a>
+    <a href="#start"><span class="ic">🎯</span>Sınav formatı & plan<span class="done">✓</span></a>
+    <a href="#strategy"><span class="ic">🧭</span>Cevap şablonları<span class="done">✓</span></a>
+    <div class="navgroup">Final konuları</div>
+    <a href="#unit4a"><span class="ic">1</span>Neden aile? Guralnick<span class="done">✓</span></a>
+    <a href="#unit4b"><span class="ic">2</span>Reynolds 8 ilke & CPC<span class="done">✓</span></a>
+    <a href="#unit4c"><span class="ic">3</span>İki-kuşak (2Gen) & Powell<span class="done">✓</span></a>
+    <a href="#fathers"><span class="ic">4</span>Baba katılımı<span class="done">✓</span></a>
+    <a href="#acep"><span class="ic">5</span>AÇEP & TEÇEP<span class="done">✓</span></a>
+    <a href="#policy"><span class="ic">6</span>Aile politikası<span class="done">✓</span></a>
+    <div class="navgroup">Vize öncesi temel</div>
+    <a href="#pre1"><span class="ic">7</span>Aile, teoriler, parenting<span class="done">✓</span></a>
+    <a href="#pre2"><span class="ic">8</span>Partnership & 7 ingredients<span class="done">✓</span></a>
+    <a href="#threads"><span class="ic">🧵</span>Bağlantı haritası<span class="done">✓</span></a>
     <div class="navgroup">Pratik</div>
-    <a href="#q1">✅ Q1 · Agree / Disagree<span class="done">✓</span></a>
-    <a href="#essays">📝 Q2–Q3 · Essay bankası<span class="done">✓</span></a>
-    <a href="#bonus">🎨 Bonus soru<span class="done">✓</span></a>
-    <a href="#evidence">📊 Kanıt bankası<span class="done">✓</span></a>
-    <a href="#cards">🃏 Flashcards<span class="done">✓</span></a>
-    <a href="#recall">🧠 Kapat-yaz listesi<span class="done">✓</span></a>
+    <a href="#q1"><span class="ic">✅</span>Q1 · Agree / Disagree<span class="done">✓</span></a>
+    <a href="#essays"><span class="ic">📝</span>Q2–Q3 · Essay bankası<span class="done">✓</span></a>
+    <a href="#bonus"><span class="ic">🎨</span>Bonus soru<span class="done">✓</span></a>
+    <a href="#evidence"><span class="ic">📊</span>Kanıt bankası<span class="done">✓</span></a>
+    <a href="#cards"><span class="ic">🃏</span>Flashcards<span class="done">✓</span></a>
+    <a href="#recall"><span class="ic">🧠</span>Kapat-yaz listesi<span class="done">✓</span></a>
   </nav>
   <div class="sidebtns">
-    <button onclick="toggleDark()">🌓 Tema</button>
-    <button onclick="printAll()">🖨 Hepsini yazdır</button>
+    <button onclick="toggleDark()" id="themeBtn">☀️ Açık tema</button>
+    <button onclick="printAll()">🖨 Yazdır</button>
   </div>
 </aside>
+<nav id="tabbar">
+  <button data-tab="home" onclick="go('home')"><span class="ti">🏠</span>Ana</button>
+  <button data-tab="topics" onclick="openSheet()"><span class="ti">📚</span>Konular</button>
+  <button data-tab="q1" onclick="go('q1')"><span class="ti">✅</span>Q1</button>
+  <button data-tab="essays" onclick="go('essays')"><span class="ti">📝</span>Essay</button>
+  <button data-tab="cards" onclick="go('cards')"><span class="ti">🃏</span>Kartlar</button>
+</nav>
 <main id="main"><div class="wrap">
+<!-- ================= HOME ================= -->
+<section class="page" id="home">
+<div class="hero">
+  <div class="tag">Final · Pzt 21 Aralık · 18:00–21:00 · EF 106</div>
+  <div class="big" id="heroCount" style="margin-top:12px">—</div>
+  <div class="meta">Q1: 5 ifade (Agree/Disagree + gerekçe) · Q2–Q3: essay · + Bonus</div>
+  <div class="progress"><i id="heroBar" style="width:0"></i></div>
+  <div class="src" id="heroProg" style="font-style:normal"></div>
+</div>
+<a class="continue" id="continueBtn" href="#start"><div><small>Devam et</small><span id="continueName">Sınav formatı & plan</span></div><span>→</span></a>
+<div id="homeTiles"></div>
+<div class="callout tr" style="margin-top:22px"><b>Nasıl kullanılır:</b> Konuyu oku → sonundaki <b>"Çalıştım"</b> ile işaretle → Q1 pratik ve flashcards ile pekiştir. İlerlemen bu cihazda saklanır. Telefonda: tarayıcı menüsünden <b>"Ana ekrana ekle"</b> → uygulama gibi açılır.</div>
+</section>
 <!-- ================= START ================= -->
 <section class="page" id="start">
 <h2 class="pt">Sınav formatı & çalışma planı</h2>
-<p class="lede">Hocanın e-postası bu dosyanın pusulası. Önce bunu oku, sonra konu bölümlerine geç.</p>
+<p class="lede">Format, kapsam, sınav günü zaman planı ve çalışma sırası.</p>
 
 <div class="grid g4">
   <div class="card"><h5>Ne zaman / nerede</h5><p><b>Pzt 21 Aralık</b><br>18:00–21:00 (3 saat)<br>EF 106</p></div>
   <div class="card"><h5>Q1</h5><p><b>5 ifade</b> → Agree / Disagree + kısa gerekçe. İfadede birden fazla iddia varsa <b>her birini ayrı ayrı</b> cevapla.</p></div>
   <div class="card"><h5>Q2 & Q3</h5><p><b>Essay</b> — vizedeki gibi. Teori + kanıt + somut uygulama.</p></div>
-  <div class="card"><h5>Bonus</h5><p>"More inventive and creative" format. Yaratıcı ama derse dayalı.</p></div>
+  <div class="card"><h5>Bonus</h5><p>Yaratıcı format — ama derse dayalı.</p></div>
 </div>
 
-<h3>Hocanın e-postası — satır satır ne demek?</h3>
-<table>
-<tr><th style="width:44%">E-postada</th><th>Pratikte anlamı</th></tr>
-<tr><td>"Questions are mostly from the topics we covered <b>after the midterm</b>."</td><td>Ana malzeme: <b>Unit IV</b> (Family in the Context of Intervention: Guralnick, Reynolds 8 ilke, Chicago CPC, iki-kuşak programlar, Powell 4 zorluk, baba katılımı, AÇEP/TEÇEP) ve <b>Unit V</b> (Family Policy). Bölüm 1–6 (baba katılımı dahil).</td></tr>
-<tr><td>"Without knowledge of the topics before the midterm, it will be almost impossible to answer."</td><td>Cevaplarda Bronfenbrenner, family systems/Bowen, transactional model, parenting styles, partnership, 7 vital ingredients, 5 FE formu <b>araç</b> olarak kullanılacak. Bölüm 7–8 + Bağlantı haritası.</td></tr>
-<tr><td>"…drawing on relevant <b>theoretical concepts</b>, <b>research findings</b>, and <b>intervention principles</b>…"</td><td>Her Q1 gerekçesinde bu <b>üçlü</b> olmalı: <span class="mnemo">T · R · P</span> = Theory · Research · Principle.</td></tr>
-<tr><td>"If a statement contains more than one claim, you will address each claim."</td><td>İfadeyi önce <b>iddialarına böl</b> (Claim 1, Claim 2…). Bazen biri doğru, biri yanlış olur → "I agree with the first claim but disagree with the second…"</td></tr>
-<tr><td>Örnek ifade: "An effective family-centered intervention should gradually reduce families' dependence on professionals…"</td><td>Hocanın tarzı: <b>sağduyulu görünen ama nüans isteyen</b> ifadeler. Tam çözümü aşağıda ve Q1 pratikte.</td></tr>
-<tr><td>"Family Policy… I am not asking a direct question… but knowledge of this policy lecture is required, as it will definitely support and enhance your answers."</td><td>Politika dersini <b>her cevaba bir cümle olarak serp</b>: Family Impact Principles, prevention levels, universal/targeted, stigma, "support, don't substitute", 4 evaluation criteria. Bağlantılar politika bölümünün sonunda.</td></tr>
-</table>
+<h3>Kapsam</h3>
+<div class="grid g2">
+  <div class="card"><h5>Ana malzeme</h5><p><b>Unit IV</b> — Guralnick, Reynolds 8 ilke, Chicago CPC, iki-kuşak programlar, Powell 4 zorluk, baba katılımı, AÇEP/TEÇEP — ve <b>Unit V</b> Family Policy. Bölüm 1–6.</p></div>
+  <div class="card"><h5>Araç olarak vize öncesi</h5><p>Bronfenbrenner, family systems/Bowen, transactional model, parenting styles, partnership, 7 vital ingredients, 5 FE formu. Bölüm 7–8 + Bağlantı haritası.</p></div>
+  <div class="card"><h5>Q1 gerekçe üçlüsü</h5><p><span class="mnemo">T · R · P</span> = Theory · Research · Principle. İfade birden fazla iddia içeriyorsa önce <b>iddialarına böl</b>.</p></div>
+  <div class="card"><h5>Politika</h5><p>Doğrudan soru beklenmese de <b>her cevaba bir cümle serp</b>: Family Impact Principles, prevention levels, universal/targeted, stigma, "support, don't substitute", 4 criteria.</p></div>
+</div>
 
 <h3>3 saatlik sınav zaman planı (öneri)</h3>
 <table>
@@ -214,7 +347,7 @@ textarea{width:100%;min-height:110px;padding:10px;border-radius:8px;border:1px s
   <li><b>Vize öncesi tazeleme</b> + bağlantı haritası. (40 dk)</li>
   <li>Yarın: <b>Flashcards</b> + <b>Kapat-yaz listesi</b> + kanıt bankası. Bonus fikirlerine bir göz at.</li>
 </ol>
-<p class="src">Sol menüdeki ✓ işaretleri: her bölümün sonundaki "Çalıştım" butonuna bastığında yanar (tarayıcıda saklanır).</p>
+<p class="src">Menüdeki ✓ işaretleri: her bölümün sonundaki "Çalıştım" butonuna bastığında yanar (tarayıcıda saklanır).</p>
 </section>
 
 <!-- ================= STRATEGY ================= -->
@@ -250,7 +383,7 @@ textarea{width:100%;min-height:110px;padding:10px;border-radius:8px;border:1px s
 <tr><td>"Two-gen = putting services in the same building"</td><td>Co-location ≠ coordination</td><td>"services must be coordinated, not just co-located"</td></tr>
 </table>
 
-<h3>Hocanın örnek ifadesi — tam çözüm</h3>
+<h3>Örnek ifade — tam çözüm</h3>
 <div class="card"><div class="stmt">“An effective family-centered intervention should gradually reduce families’ dependence on professionals by strengthening their competencies and their ability to access and mobilize available resources.”</div></div>
 <details open><summary>Model cevap (İngilizce, sınavda yazacağın uzunlukta)</summary><div class="inner answer">
 <p><b>I agree.</b> The statement makes three linked claims: (1) a family-centered intervention should aim to reduce dependence on professionals over time; (2) it should do so by strengthening family competencies; and (3) by increasing families' capacity to access and mobilize resources.</p>
@@ -670,7 +803,7 @@ textarea{width:100%;min-height:110px;padding:10px;border-radius:8px;border:1px s
 <tr><td><span class="num">7</span><b>Cultural appropriateness</b></td><td><b>Understand</b> — learn about family values, languages, traditions, experiences.<br><b>Collaborate</b> — co-design services with families and local stakeholders.<br><b>Adapt</b> — use culturally responsive staff, resources, communication.<br><i>Cultural responsiveness is an <b>ongoing partnership practice, not a checklist of stereotypes</b>.</i></td></tr>
 </table>
 <div class="callout exam"><b>Direct vs indirect pathways</b> (ilke 3–4): <i>direct</i> = çocuğa doğrudan öğrenme deneyimi (ECE, ZEP); <i>indirect</i> = çocuğa ebeveyn/ev/ekonomi üzerinden ulaşan etki (anne eğitimi, gelir, sağlık). İyi 2Gen ikisini <b>koordine eder</b>. TEÇEP'te <b>Educational day care</b> = direct, <b>Mother training</b> = indirect; ikisi tamamlayıcı ("distinct, and potentially complementary").</div>
-<div class="callout tr"><b>Ilke 6 (sustainability) = hocanın örnek ifadesinin kalbi:</b> program bittiğinde ailede kapasite ve ağ kalmalı. Kanıt: Bronfenbrenner'in erken müdahale incelemesi (kazanımlar aile katılmazsa söner) ve TEÇEP 19 yıl sonrası.</div>
+<div class="callout tr"><b>Ilke 6 (sustainability) = örnek Q1 ifadesinin (bağımlılığı azaltma) kalbi:</b> program bittiğinde ailede kapasite ve ağ kalmalı. Kanıt: Bronfenbrenner'in erken müdahale incelemesi (kazanımlar aile katılmazsa söner) ve TEÇEP 19 yıl sonrası.</div>
 
 <h3>Part 7 — Four challenges in parent–child intervention (Powell)</h3>
 <p><i>Powell's framework: fit, recruitment, organization, and professional relationships.</i></p>
@@ -1130,7 +1263,7 @@ textarea{width:100%;min-height:110px;padding:10px;border-radius:8px;border:1px s
 <section class="page" id="policy">
 <span class="tag">Unit V · Week 6 deck · Final lecture</span>
 <h2 class="pt">"Family" in Policy</h2>
-<p class="lede">Families, parenting, social programs and the family impact lens. Hoca: doğrudan soru yok ama <b>her cevabı destekler</b>. Her essay'e en az 1–2 politika cümlesi koy.</p>
+<p class="lede">Families, parenting, social programs and the family impact lens. Her cevabı <b>güçlendirir</b>. Her essay'e en az 1–2 politika cümlesi koy.</p>
 
 <h4>Roadmap (5 parts)</h4>
 <div class="grid g4">
@@ -1556,7 +1689,7 @@ textarea{width:100%;min-height:110px;padding:10px;border-radius:8px;border:1px s
 <!-- ================= THREADS ================= -->
 <section class="page" id="threads">
 <h2 class="pt">🧵 Bağlantı haritası — dersin 12 ipliği</h2>
-<p class="lede">Hoca: "Without knowledge of the topics before the midterm, it will be almost impossible to answer." Bu tablo bir fikri <b>vize öncesi → Unit IV → Unit V</b> boyunca nasıl takip edeceğini gösterir. Bir Q1 ifadesine gerekçe yazarken satırı soldan sağa oku.</p>
+<p class="lede">Vize öncesi konular final cevaplarının temelidir. Bu tablo bir fikri <b>vize öncesi → Unit IV → Unit V</b> boyunca nasıl takip edeceğini gösterir. Bir Q1 ifadesine gerekçe yazarken satırı soldan sağa oku.</p>
 <table>
 <tr><th style="width:15%">İplik</th><th>Vize öncesi</th><th>Unit IV (müdahale)</th><th>Unit V (politika)</th></tr>
 <tr><td><b>1. Çocuk sistemler içinde gelişir</b></td><td>Bronfenbrenner (micro→macro, PPCT, proximal processes); Family Systems (interdependence); "ECE cannot deliver development alone"</td><td>Guralnick DSA (3 levels); "strengthen the child by strengthening the systems around the child"; 2Gen 3 units</td><td>"The Web" (child care, health, schools, services, workplaces, neighborhoods, kin); policy considers interdependent members</td></tr>
@@ -1580,7 +1713,7 @@ textarea{width:100%;min-height:110px;padding:10px;border-radius:8px;border:1px s
 <!-- ================= EVIDENCE ================= -->
 <section class="page" id="evidence">
 <h2 class="pt">📊 Kanıt bankası</h2>
-<p class="lede">Hoca vizede "empirical evidence → okumalara dikkat et" demişti; e-posta da "research findings" istiyor. Her cevaba 1–2 tane koy. Emin olmadığın sayıyı yazma: "was associated with" de.</p>
+<p class="lede">Q1 gerekçeleri ve essay'ler araştırma bulgusu ister. Her cevaba 1–2 tane koy. Emin olmadığın sayıyı yazma: "was associated with" de.</p>
 <div class="noprint" style="margin:6px 0 10px"><input id="evFilter" type="search" placeholder="Tabloyu filtrele (ör. father, policy, TEÇEP)…" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit"></div>
 <table id="evTable">
 <tr><th style="width:24%">Çalışma / kaynak</th><th>Bulgu (slayttaki haliyle)</th><th style="width:16%">Nerede kullan</th></tr>
@@ -1636,11 +1769,11 @@ textarea{width:100%;min-height:110px;padding:10px;border-radius:8px;border:1px s
 <p class="lede">Hocanın tarzında 36 ifade. Önce kendin karar ver (ve istersen 3–4 cümle yaz), sonra modeli aç. Model gerekçeler İngilizce, iddia bazında, T·R·P (Theory · Research · Principle) ile.</p>
 <div class="card noprint">
   <div class="fcmeta">
-    <div><b>Mod:</b>
+    <div class="toolbar">
       <button id="q1ModeOne" class="primary" onclick="q1SetMode('one')">Tek tek</button>
-      <button id="q1ModeAll" onclick="q1SetMode('all')">Hepsi (okuma)</button>
+      <button id="q1ModeAll" onclick="q1SetMode('all')">Okuma modu</button>
       <button onclick="q1Shuffle()">🔀 Karıştır</button>
-      <button onclick="q1OnlyMissed()">Sadece kaçırdıklarım</button>
+      <button onclick="q1OnlyMissed()">Kaçırdıklarım</button>
       <button onclick="q1Reset()">Sıfırla</button>
     </div>
     <div id="q1Score" class="src"></div>
@@ -1651,7 +1784,7 @@ textarea{width:100%;min-height:110px;padding:10px;border-radius:8px;border:1px s
 </section>
 <script>
 const Q1 = [
-{s:"An effective family-centered intervention should gradually reduce families' dependence on professionals by strengthening their competencies and their ability to access and mobilize available resources.", v:"A", topic:"Hocanın örneği",
+{s:"An effective family-centered intervention should gradually reduce families' dependence on professionals by strengthening their competencies and their ability to access and mobilize available resources.", v:"A", topic:"Örnek ifade",
  claims:[
  ["A","Reduce dependence over time","Family Impact principle of <b>family responsibility</b>: support and empower families, substitute only when necessary. Two-generation principle 6, <b>environmental sustainability</b>: supports must persist after the program; gains fade otherwise."],
  ["A","By strengthening competencies","<b>Guralnick</b>: child outcomes depend on family patterns that rest on parents' perceived confidence and competence; 'confidence threats' are a key stressor. <b>TEÇEP</b>: trained mothers' less punitive, more verbal parenting and children's advantages lasted 7 and 19 years."],
@@ -1909,7 +2042,7 @@ const Q1 = [
 </section>
 <!-- ================= BONUS ================= -->
 <section class="page" id="bonus">
-<h2 class="pt">🎨 Bonus soru — "more inventive and creative"</h2>
+<h2 class="pt">🎨 Bonus soru — yaratıcı format</h2>
 <p class="lede">Format tahmin edilemez ama puan mantığı aynı: <b>yaratıcı biçim + doğru kavramlar adıyla</b>. Kısa tut (15 dk), ama en az 3–4 ders kavramını açıkça kullan.</p>
 
 <h3>Olası formatlar ve hazır fikirler</h3>
@@ -1958,18 +2091,18 @@ const Q1 = [
 <!-- ================= FLASHCARDS ================= -->
 <section class="page" id="cards">
 <h2 class="pt">🃏 Flashcards</h2>
-<p class="lede">Karta tıkla veya <b>boşluk</b> tuşuna bas → çevir. <b>→</b> sonraki, <b>←</b> önceki. "Bildim / Tekrar" ile işaretle; "Tekrar"lar sonra tekrar gelir.</p>
+<p class="lede">Karta dokun → çevir. Telefonda <b>sağa/sola kaydır</b>; klavyede <b>boşluk</b> ve <b>← →</b>. "Bildim / Tekrar" ile işaretle; "Tekrar"lar sonra tekrar gelir.</p>
 <div class="card noprint"><div class="fcmeta">
-  <div><b>Deste:</b> <select id="fcDeck" onchange="fcLoad()" style="padding:6px;border-radius:7px;background:var(--paper);color:var(--ink);border:1px solid var(--line)">
-    <option value="all">Hepsi</option><option value="IV">Unit IV müdahale</option><option value="F">Babalar</option><option value="T">AÇEP/TEÇEP</option><option value="V">Politika</option><option value="P">Vize öncesi</option></select>
-    <button onclick="fcShuffle()">🔀</button> <button onclick="fcOnlyAgain()">Sadece "Tekrar"</button></div>
+  <div class="toolbar"><select id="fcDeck" onchange="fcLoad()" aria-label="Deste">
+    <option value="all">Tüm desteler</option><option value="IV">Unit IV müdahale</option><option value="F">Babalar</option><option value="T">AÇEP/TEÇEP</option><option value="V">Politika</option><option value="P">Vize öncesi</option></select>
+    <button onclick="fcShuffle()" aria-label="Karıştır">🔀</button><button onclick="fcOnlyAgain()">↺ Tekrarlar</button></div>
   <div id="fcPos" class="src"></div></div></div>
 <div id="fcCard" class="card fc" onclick="fcFlip()"><div class="front"></div><div class="back"></div></div>
-<div class="flow noprint" style="justify-content:center">
-  <button onclick="fcMove(-1)">← Önceki</button>
-  <button class="badb" onclick="fcMark(0)">Tekrar</button>
-  <button class="good" onclick="fcMark(1)">Bildim</button>
-  <button onclick="fcMove(1)">Sonraki →</button>
+<div class="fcbtns noprint">
+  <button class="nav" onclick="fcMove(-1)">←</button>
+  <button class="badb" onclick="fcMark(0)">↺ Tekrar</button>
+  <button class="good" onclick="fcMark(1)">✓ Bildim</button>
+  <button class="nav" onclick="fcMove(1)">→</button>
 </div>
 <div class="studybar"><span class="src"></span><button class="primary" data-study="cards">✓ Çalıştım</button></div>
 </section>
@@ -2141,24 +2274,76 @@ const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('pred416f_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('pred416f_'+k,JSON.stringify(v))}catch(e){}}};
 
-/* ---------- navigation ---------- */
+/* ---------- navigation (app shell) ---------- */
+const NAV=$$('#nav a').map(a=>({id:a.getAttribute('href').slice(1),name:a.childNodes[1]?a.childNodes[1].textContent.trim():a.textContent,ic:a.querySelector('.ic').textContent,group:(()=>{let p=a.previousElementSibling;while(p&&!p.classList.contains('navgroup'))p=p.previousElementSibling;return p?p.textContent:''})()}));
+const navName=id=>(NAV.find(n=>n.id===id)||{}).name||'';
+let fromSearch=false;
+function go(id){if(location.hash.slice(1)!==id)history.pushState(null,'','#'+id);show(id);}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;const id=a.getAttribute('href').slice(1);if(!document.getElementById(id))return;e.preventDefault();go(id);});
 function show(id){
-  if(!document.getElementById(id)) id='start';
+  if(!document.getElementById(id)) id='home';
   $$('section.page').forEach(s=>s.classList.toggle('show',s.id===id));
   $$('#nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
-  document.body.classList.remove('navopen'); window.scrollTo(0,0);
+  const n=NAV.find(x=>x.id===id)||{};
+  $('#abTitle').textContent=n.name||'PRED 416';
+  $('#abKicker').textContent=id==='home'?'PRED 416 · Final':(n.group||'PRED 416');
+  $$('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id||(b.dataset.tab==='topics'&&!['home','q1','essays','cards'].includes(id))));
+  if(!fromSearch){closeSheet();window.scrollTo({top:0,left:0,behavior:'instant'});}
+  if(id!=='home')store.set('last',id);
+  if(id==='home')renderHome();
+  document.title=(id==='home'?'':n.name+' · ')+'PRED 416 Final';
 }
-window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+window.addEventListener('popstate',()=>show(location.hash.slice(1)));
+function openSheet(focusSearch){document.body.classList.add('navopen');const a=$('#nav a.active');if(a)a.scrollIntoView({block:'center'});if(focusSearch)setTimeout(()=>$('#search').focus(),250);}
+function closeSheet(){document.body.classList.remove('navopen');}
+$('#nav').addEventListener('click',e=>{if(e.target.closest('a'))closeSheet();});
+$('#search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();closeSheet();}});
+/* drag sheet down to close */
+(()=>{let y0=null;const sd=$('#side');sd.addEventListener('touchstart',e=>{y0=(sd.scrollTop<=0)?e.touches[0].clientY:null},{passive:true});
+ sd.addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>90)closeSheet();y0=null},{passive:true});})();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+
 function refreshStudied(){const st=store.get('studied',{});$$('#nav a').forEach(a=>a.classList.toggle('studied',!!st[a.getAttribute('href').slice(1)]));
   $$('[data-study]').forEach(b=>{const on=!!st[b.dataset.study];b.textContent=on?'✓ Çalışıldı (geri al)':'✓ Çalıştım';b.classList.toggle('good',on);b.classList.toggle('primary',!on);});}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-study]');if(!b)return;const st=store.get('studied',{});st[b.dataset.study]=!st[b.dataset.study];store.set('studied',st);refreshStudied();});
-function toggleDark(){document.body.classList.toggle('dark');store.set('dark',document.body.classList.contains('dark'));}
+
+/* theme: dark default */
+function applyTheme(){const light=store.get('theme','dark')==='light';document.documentElement.className=light?'light':'dark';
+  $('#metaTheme').setAttribute('content',light?'#f5f3ee':'#0e1113');
+  $('#themeBtn').textContent=light?'🌙 Koyu tema':'☀️ Açık tema'; $('#abTheme').textContent=light?'🌙':'☀️';}
+function toggleDark(){store.set('theme',store.get('theme','dark')==='light'?'dark':'light');applyTheme();}
 function printAll(){document.body.classList.add('printall');$$('details').forEach(d=>d.open=true);setTimeout(()=>{window.print();document.body.classList.remove('printall');},300);}
 
 /* ---------- countdown ---------- */
-function tick(){const t=new Date('2026-12-21T18:00:00+03:00')-new Date();const el=$('#countdown');
-  if(t<=0){el.textContent='Sınav zamanı — başarılar! 🍀';return}
-  const h=Math.floor(t/36e5),m=Math.floor(t%36e5/6e4);el.textContent=`Sınava ${h} sa ${m} dk · 21 Ara 18:00 · EF 106`;}
+const EXAM=new Date('2026-12-21T18:00:00+03:00');
+function tick(){const t=EXAM-new Date();
+  if(t<=0){$('#countdown').textContent='Sınav zamanı — başarılar! 🍀';$('#abCount').textContent='🍀';const h=$('#heroCount');if(h)h.textContent='Başarılar! 🍀';return}
+  const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),H=Math.floor(t/36e5);
+  $('#countdown').textContent=`Sınava ${H} sa ${m} dk · 21 Ara 18:00 · EF 106`;
+  $('#abCount').textContent=H>=48?`${d}g ${h}s`:`${H}s ${m}dk`;
+  const hc=$('#heroCount');if(hc)hc.innerHTML=(d?`${d}<small>gün</small>`:'')+`${h}<small>saat</small>${m}<small>dk</small>`;}
+
+/* ---------- home dashboard ---------- */
+function renderHome(){
+  const st=store.get('studied',{}), items=NAV.filter(n=>n.id!=='home'), done=items.filter(n=>st[n.id]).length;
+  $('#heroBar').style.width=Math.round(done/items.length*100)+'%';
+  $('#heroProg').textContent=`${done} / ${items.length} bölüm çalışıldı`;
+  const last=store.get('last',null), nxt=last&&navName(last)?last:(items.find(n=>!st[n.id])||items[0]).id;
+  $('#continueBtn').href='#'+nxt; $('#continueName').textContent=navName(nxt); $('#continueBtn').querySelector('small').textContent=last?'Kaldığın yerden devam et':'Buradan başla';
+  let html='',g=null;
+  items.forEach(n=>{if(n.group!==g){if(g!==null)html+='</div>';g=n.group;html+=`<div class="tilegroup">${g}</div><div class="tiles">`;}
+    html+=`<a class="tile${st[n.id]?' studied':''}" href="#${n.id}"><span class="ic">${/^\d$/.test(n.ic)?'<span class="num" style="margin:0">'+n.ic+'</span>':n.ic}</span><span class="tt">${n.name}</span></a>`;});
+  $('#homeTiles').innerHTML=html+'</div>';
+}
+
+/* ---------- prev/next pager + table wrappers ---------- */
+function buildPagers(){const ids=NAV.map(n=>n.id);
+  ids.forEach((id,i)=>{const sec=document.getElementById(id);if(!sec||id==='home')return;
+    const p=ids[i-1],q=ids[i+1];const d=document.createElement('div');d.className='pager';
+    d.innerHTML=(p&&p!=='home'?`<a class="prev" href="#${p}"><small>← Önceki</small><span>${navName(p)}</span></a>`:'')+(q?`<a class="next" href="#${q}"><small>Sonraki →</small><span>${navName(q)}</span></a>`:'');
+    sec.appendChild(d);});}
+function wrapTables(){$$('section.page table').forEach(t=>{if(t.parentNode.classList.contains('tablewrap'))return;const w=document.createElement('div');w.className='tablewrap';t.parentNode.insertBefore(w,t);w.appendChild(t);
+  const cols=t.rows[0]?[...t.rows[0].cells].reduce((s,c)=>s+(c.colSpan||1),0):0;if(cols>=4)t.classList.add('wide');});}
 
 /* ---------- search ---------- */
 let searchTimer;
@@ -2166,17 +2351,19 @@ $('#search').addEventListener('input',e=>{clearTimeout(searchTimer);searchTimer=
 function clearMarks(){$$('mark.hl').forEach(m=>{const p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();});}
 function doSearch(q){
   clearMarks(); const links=$$('#nav a');
-  if(q.length<3){links.forEach(a=>a.style.display='');return}
+  if(q.length<3){links.forEach(a=>a.style.display='');$('#searchInfo').textContent='';return}
+  let total=0,secs=0;
   const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'); let first=null;
   $$('section.page').forEach(sec=>{
     let hits=0; const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('script,style,textarea')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
     const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
     nodes.forEach(n=>{if(!re.test(n.nodeValue))return;re.lastIndex=0;const f=document.createDocumentFragment();let last=0;n.nodeValue.replace(re,(m,i)=>{f.append(n.nodeValue.slice(last,i));const k=document.createElement('mark');k.className='hl';k.textContent=m;f.append(k);last=i+m.length;hits++;});f.append(n.nodeValue.slice(last));n.parentNode.replaceChild(f,n);});
     const a=$(`#nav a[href="#${sec.id}"]`); if(a) a.style.display=hits?'':'none';
-    if(hits&&!first)first=sec.id;
+    if(hits&&!first)first=sec.id; total+=hits; if(hits)secs++;
   });
   $$('mark.hl').forEach(m=>{const d=m.closest('details');if(d)d.open=true;});
-  if(first){const cur=location.hash.slice(1);const curHas=document.getElementById(cur)&&document.getElementById(cur).querySelector('mark.hl');if(!curHas)location.hash=first;}
+  $('#searchInfo').textContent=total?`${total} eşleşme · ${secs} bölüm — aşağıdan seç`:'Sonuç yok';
+  if(first){const cur=location.hash.slice(1);const curHas=document.getElementById(cur)&&document.getElementById(cur).querySelector('mark.hl');if(!curHas){fromSearch=true;show(first);history.replaceState(null,'','#'+first);fromSearch=false;}}
 }
 
 /* ---------- Q1 drill ---------- */
@@ -2187,17 +2374,17 @@ function q1Card(i,open){
   const claims=q.claims.map(c=>`<div class="claim ${c[0].toLowerCase()}"><span class="pos ${c[0].toLowerCase()}">${c[0]==='A'?'AGREE':'DISAGREE'}</span><b>${c[1]}</b><br>${c[2]}</div>`).join('');
   return `<div class="card" id="q1c${i}"><div class="fcmeta"><span class="tag">${q.topic}</span><span class="src">#${i+1}${res!==undefined?(res?' · ✓ bildin':' · ✗ kaçırdın'):''}</span></div>
   <div class="stmt">“${q.s}”</div>
-  <div class="pick noprint"><button onclick="q1Pick(${i},'A')">Agree</button><button onclick="q1Pick(${i},'D')">Disagree</button><button onclick="q1Pick(${i},'P')">Kısmen (iddia bazında)</button><span id="q1r${i}" class="result"></span></div>
+  <div class="pick noprint"><button onclick="q1Pick(${i},'A')">Agree</button><button onclick="q1Pick(${i},'D')">Disagree</button><button onclick="q1Pick(${i},'P')">Kısmen</button><span id="q1r${i}" class="result"></span></div>
   <textarea class="noprint" placeholder="İstersen gerekçeni yaz (T·R·P)…" id="q1t${i}">${esc(store.get('q1t',{})[i]||'')}</textarea>
   <div class="verdict ${open?'show':''}" id="q1v${i}"><p><span class="pos ${posLbl[q.v][0]}">Model pozisyon: ${posLbl[q.v][1]}</span> ${q.claims.length>1?'<span class="src">— iddia bazında:</span>':''}</p>${claims}
   <div class="callout tr" style="margin-top:8px"><b>Nüans / sınır:</b> ${q.nuance}</div>
-  <div class="noprint" style="margin-top:8px">Kendini değerlendir: <button class="good" onclick="q1Grade(${i},1)">Pozisyon + gerekçe doğruydu</button> <button class="badb" onclick="q1Grade(${i},0)">Kaçırdım</button></div></div>
+  <div class="noprint" style="margin-top:10px"><div class="src" style="margin-bottom:6px">Kendini değerlendir:</div><div class="toolbar"><button class="good" onclick="q1Grade(${i},1)">✓ Doğruydu</button><button class="badb" onclick="q1Grade(${i},0)">✗ Kaçırdım</button></div></div></div>
   <div class="noprint" style="margin-top:8px"><button onclick="q1Reveal(${i})">Modeli göster / gizle</button></div></div>`;
 }
 function q1Render(){
   const area=$('#q1Area');
   if(q1Mode==='all'){area.innerHTML=q1Order.map(i=>q1Card(i,true)).join('');}
-  else{const i=q1Order[q1Idx]; area.innerHTML=q1Card(i,false)+`<div class="flow noprint" style="justify-content:center"><button onclick="q1Go(-1)">← Önceki</button><span class="src">${q1Idx+1} / ${q1Order.length}</span><button onclick="q1Go(1)">Sonraki →</button></div>`;}
+  else{const i=q1Order[q1Idx]; area.innerHTML=q1Card(i,false)+`<div class="fcbtns noprint" style="grid-template-columns:1fr auto 1fr;align-items:center"><button onclick="q1Go(-1)">← Önceki</button><span class="src" style="font-style:normal;font-weight:700">${q1Idx+1} / ${q1Order.length}</span><button class="primary" onclick="q1Go(1)">Sonraki →</button></div>`;}
   $$('#q1Area textarea').forEach(t=>t.addEventListener('input',()=>{const o=store.get('q1t',{});o[t.id.slice(3)]=t.value;store.set('q1t',o);}));
   const r=store.get('q1',{}),k=Object.keys(r);$('#q1Score').textContent=`Değerlendirilen: ${k.length}/${Q1.length} · doğru: ${k.filter(x=>r[x]).length}`;
 }
@@ -2205,7 +2392,7 @@ function q1Pick(i,p){const q=Q1[i];const ok=(p===q.v)||(p==='P'&&q.claims.some(c
   $('#q1r'+i).innerHTML=ok?'<span style="color:var(--ok)">✓ Pozisyon uyumlu</span>':'<span style="color:var(--bad)">✗ Model farklı — gerekçeye bak</span>'; $('#q1v'+i).classList.add('show');}
 function q1Reveal(i){$('#q1v'+i).classList.toggle('show')}
 function q1Grade(i,v){const r=store.get('q1',{});r[i]=v;store.set('q1',r);if(q1Mode==='one'&&q1Idx<q1Order.length-1){q1Idx++;}q1Render();}
-function q1Go(d){q1Idx=Math.max(0,Math.min(q1Order.length-1,q1Idx+d));q1Render();}
+function q1Go(d){q1Idx=Math.max(0,Math.min(q1Order.length-1,q1Idx+d));q1Render();$('#q1').scrollIntoView({behavior:'smooth'});}
 function q1SetMode(m){q1Mode=m;$('#q1ModeOne').classList.toggle('primary',m==='one');$('#q1ModeAll').classList.toggle('primary',m==='all');q1Render();}
 function q1Shuffle(){q1Order=q1Order.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);q1Idx=0;q1Render();}
 function q1OnlyMissed(){const r=store.get('q1',{});const m=Q1.map((_,i)=>i).filter(i=>r[i]===0||r[i]===undefined);q1Order=m.length?m:Q1.map((_,i)=>i);q1Idx=0;q1Render();}
@@ -2226,8 +2413,11 @@ function fcOnlyAgain(){const s=store.get('fc',{});const l=fcList.filter(i=>s[i]=
 document.addEventListener('keydown',e=>{if(!$('#cards').classList.contains('show')||e.target.matches('input,textarea,select'))return;
   if(e.key===' '){e.preventDefault();fcFlip()} else if(e.key==='ArrowRight')fcMove(1); else if(e.key==='ArrowLeft')fcMove(-1);});
 
+(()=>{let x0=null,y0=null;const c=$('#fcCard');c.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ c.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){e.preventDefault();c.style.transform=`translateX(${dx>0?40:-40}px)`;setTimeout(()=>{c.style.transform='';fcMove(dx<0?1:-1)},120);}x0=null;});})();
+
 /* ---------- recall ---------- */
-function recallRender(){$('#recallArea').innerHTML=RECALL.map((r,i)=>`<div class="check"><input type="checkbox" id="rc${i}" ${store.get('rc',{})[i]?'checked':''}><div style="flex:1"><b>${r[0]}</b> <button style="padding:2px 8px;font-size:12px" onclick="this.nextElementSibling.classList.toggle('hide')">Göster</button><div class="hide" style="margin-top:4px">${r[1]}</div></div></div>`).join('');
+function recallRender(){$('#recallArea').innerHTML=RECALL.map((r,i)=>`<div class="check"><input type="checkbox" id="rc${i}" ${store.get('rc',{})[i]?'checked':''}><div style="flex:1"><b>${r[0]}</b> <button style="padding:4px 10px;min-height:30px;font-size:12.5px;margin-left:4px" onclick="this.nextElementSibling.classList.toggle('hide')">Göster</button><div class="hide" style="margin-top:4px">${r[1]}</div></div></div>`).join('');
   $$('#recallArea input').forEach(c=>c.addEventListener('change',()=>{const o=store.get('rc',{});o[c.id.slice(2)]=c.checked;store.set('rc',o);}));}
 
 /* ---------- evidence filter ---------- */
@@ -2239,10 +2429,16 @@ function essayTimer(min){clearInterval(etInt);let s=min*60;const el=$('#essayTim
 function essayTimerStop(){clearInterval(etInt)}
 
 /* ---------- init ---------- */
-if(store.get('dark',false))document.body.classList.add('dark');
-refreshStudied(); tick(); setInterval(tick,30000);
+applyTheme(); wrapTables(); buildPagers();
+refreshStudied(); renderHome(); tick(); setInterval(tick,30000);
 q1Render(); fcLoad(); recallRender();
-show(location.hash.slice(1)||'start');
+show(location.hash.slice(1)||'home');
+/* installable app when served over http(s) */
+if(/^https?:/.test(location.protocol)){
+  const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
+  const t=document.createElement('link');t.rel='apple-touch-icon';t.href='icon-192.png';document.head.appendChild(t);
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 </script>
 </body>
 </html>
